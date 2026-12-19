@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BİLSEM Hazırlık Seti (45 Soru + Sesli Okuma)</title>
+  <title>BİLSEM Hazırlık Seti — 80 Soru (Akıllı Tahta & Mobil Uyumlu)</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --ink: #1e293b;
+      --ink: #0f172a;
       --muted: #64748b;
       --accent: #2563eb;
+      --accent-dark: #1d4ed8;
       --accent-soft: #eff6ff;
       --ok: #16a34a;
       --ok-soft: #f0fdf4;
@@ -19,46 +20,72 @@
       --border: #e2e8f0;
       --purple: #7c3aed;
       --purple-soft: #f5f3ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 12px 12px 24px;
+    }
+
+    body {
+      padding: clamp(8px, 1.5vw, 20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .wrap {
-      max-width: 820px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2vw, 14px);
     }
 
     header {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+      border-radius: 18px;
+      padding: clamp(10px, 1.4vw, 16px) clamp(12px, 1.8vw, 22px);
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.15rem;
-      line-height: 1.25;
+      font-size: clamp(1.05rem, 1.9vw, 1.45rem);
+      line-height: 1.2;
+      color: var(--ink);
     }
 
     .sub {
-      margin: 3px 0 0;
+      margin: 0;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: clamp(0.78rem, 1.1vw, 0.92rem);
     }
 
     .header-controls {
@@ -71,33 +98,53 @@
     .pill {
       background: var(--accent-soft);
       color: var(--accent);
-      font-weight: 700;
-      padding: 6px 12px;
+      font-weight: 800;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: clamp(0.8rem, 1.15vw, 0.95rem);
       white-space: nowrap;
     }
 
-    .toggle-label {
+    .icon-btn, .toggle-label {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      gap: 6px;
+      font-size: clamp(0.78rem, 1.1vw, 0.9rem);
+      font-weight: 700;
       color: var(--ink);
       cursor: pointer;
       background: #f8fafc;
-      padding: 6px 10px;
+      padding: 7px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    /* Mobilde tek satır kaydırılabilir kategori barı */
+    .icon-btn:hover, .toggle-label:hover {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
     .filter-bar {
       display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
       scrollbar-width: none;
@@ -108,80 +155,125 @@
       background: var(--card);
       border: 1.5px solid var(--border);
       color: var(--ink);
-      padding: 6px 11px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: clamp(0.78rem, 1.1vw, 0.92rem);
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       flex: 0 0 auto;
+      transition: all 0.15s ease;
     }
 
     .filter-btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
-    .tts-btn {
-      background: var(--purple-soft);
-      color: var(--purple);
-      border: 1.5px solid #ddd6fe;
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
+    .filter-btn.hard-tab {
+      border-color: #fcd34d;
+      background: var(--amber-soft);
+      color: var(--amber);
     }
-
-    .tts-btn:hover { background: #ede9fe; }
+    .filter-btn.hard-tab.active {
+      background: #d97706;
+      border-color: #d97706;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+      border-radius: 22px;
+      padding: clamp(14px, 2.2vw, 28px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 1.6vw, 18px);
     }
 
     .q-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
 
     .q-type {
-      font-size: 0.78rem;
+      font-size: clamp(0.76rem, 1.1vw, 0.92rem);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      font-weight: 800;
+      font-weight: 900;
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
     }
+
+    .q-level {
+      font-size: clamp(0.72rem, 1vw, 0.85rem);
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .q-level.core {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .q-level.hard {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1.5px solid var(--amber-border);
+    }
+
+    .tts-btn {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1.5px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: clamp(0.82rem, 1.15vw, 0.96rem);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tts-btn:hover { background: #ede9fe; }
 
     .q-text {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin: 0 0 12px;
-      line-height: 1.35;
+      font-size: clamp(1.08rem, 2.1vw, 1.65rem);
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.3;
+      color: var(--ink);
     }
 
-    /* Soru sahnesi: mobilde taşmadan ve alta kırılmadan tek sıra hizalanır */
     .stage {
       background: #f8fafc;
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 14px;
-      padding: 14px 10px;
-      margin-bottom: 14px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: clamp(12px, 2vw, 26px) clamp(8px, 1.5vw, 20px);
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 112px;
+      min-height: clamp(110px, 18vh, 210px);
       overflow-x: auto;
     }
 
@@ -190,7 +282,7 @@
       flex-wrap: nowrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: clamp(6px, 1.4vw, 18px);
       width: 100%;
     }
 
@@ -201,38 +293,38 @@
     }
 
     .seq-row svg {
-      width: clamp(38px, 14vw, 66px);
+      width: clamp(36px, 11vw, 84px);
       height: auto;
       display: block;
     }
 
     .q-box {
-      width: clamp(40px, 14vw, 64px);
-      height: clamp(40px, 14vw, 64px);
-      border-radius: 12px;
+      width: clamp(38px, 11vw, 80px);
+      height: clamp(38px, 11vw, 80px);
+      border-radius: 14px;
       background: #e2e8f0;
-      border: 2px dashed #64748b;
+      border: 2.5px dashed #64748b;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(18px, 5vw, 26px);
-      font-weight: 800;
+      font-size: clamp(18px, 3.8vw, 36px);
+      font-weight: 900;
       color: #475569;
       flex: 0 0 auto;
     }
 
     .num-box {
-      min-width: clamp(38px, 12vw, 56px);
-      height: clamp(38px, 12vw, 56px);
-      padding: 0 8px;
-      border-radius: 12px;
+      min-width: clamp(36px, 10vw, 72px);
+      height: clamp(38px, 10vw, 72px);
+      padding: 0 clamp(6px, 1vw, 14px);
+      border-radius: 14px;
       background: #fff;
       border: 2px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(1rem, 4.2vw, 1.4rem);
-      font-weight: 800;
+      font-size: clamp(1rem, 2.8vw, 2rem);
+      font-weight: 900;
       color: #1e293b;
       flex: 0 0 auto;
     }
@@ -240,41 +332,45 @@
     .options {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: clamp(10px, 1.5vw, 18px);
     }
 
-    @media (min-width: 600px) {
-      .card { padding: 22px; }
-      .q-text { font-size: 1.2rem; margin-bottom: 16px; }
-      .stage { min-height: 140px; padding: 18px; margin-bottom: 18px; }
-      .options { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 640px) {
+      .options {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
 
     button.opt {
       background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 6px;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(10px, 1.6vw, 20px) 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 92px;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      gap: 8px;
+      min-height: clamp(94px, 15vh, 155px);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
     button.opt svg {
-      width: clamp(46px, 15vw, 68px);
+      width: clamp(46px, 9vw, 86px);
       height: auto;
       display: block;
     }
 
     button.opt:hover:not(:disabled) {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: var(--accent);
       background: var(--accent-soft);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    }
+
+    button.opt:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
     button.opt.correct {
@@ -288,33 +384,56 @@
     }
 
     .opt-tag {
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-size: clamp(0.82rem, 1.25vw, 1.05rem);
+      font-weight: 900;
       color: var(--muted);
+      background: #f1f5f9;
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+
+    button.opt.correct .opt-tag {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    button.opt.wrong .opt-tag {
+      background: #fee2e2;
+      color: #991b1b;
     }
 
     .feedback {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.94rem;
+      padding: clamp(12px, 1.5vw, 18px) clamp(14px, 1.8vw, 22px);
+      border-radius: 16px;
+      font-size: clamp(0.92rem, 1.3vw, 1.12rem);
       display: none;
-      line-height: 1.4;
+      line-height: 1.5;
     }
 
     .feedback.show { display: block; }
-    .feedback.ok { background: var(--ok-soft); color: #14532d; border: 1px solid #bbf7d0; }
-    .feedback.bad { background: var(--bad-soft); color: #7f1d1d; border: 1px solid #fecaca; }
+    .feedback.ok { background: var(--ok-soft); color: #14532d; border: 2px solid #bbf7d0; }
+    .feedback.bad { background: var(--bad-soft); color: #7f1d1d; border: 2px solid #fecaca; }
 
-    /* Alt butonlar: mobilde ekrana yapışık / kolay erişilebilir */
+    .fb-title {
+      font-weight: 900;
+      margin-bottom: 4px;
+      font-size: clamp(0.96rem, 1.38vw, 1.18rem);
+    }
+
+    .fb-logic {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      font-weight: 600;
+    }
+
     .actions {
-      margin-top: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1.5px solid var(--border);
     }
 
     .actions-right {
@@ -324,45 +443,67 @@
 
     .btn {
       border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      border-radius: 14px;
+      padding: clamp(10px, 1.3vw, 14px) clamp(16px, 2vw, 26px);
+      font-size: clamp(0.9rem, 1.25vw, 1.08rem);
+      font-weight: 800;
       cursor: pointer;
       background: var(--accent);
       color: #fff;
       white-space: nowrap;
+      transition: background 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .btn:hover:not(:disabled) { background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn.secondary { background: #e2e8f0; color: var(--ink); }
+    .btn.secondary:hover:not(:disabled) { background: #cbd5e1; }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
     }
 
-    .btn.secondary {
-      background: #e2e8f0;
-      color: var(--ink);
+    .stat-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: clamp(0.75rem, 1.05vw, 0.9rem);
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 4px;
     }
 
     .summary-list {
-      margin: 14px 0 0;
+      margin: 0;
       padding-left: 20px;
       line-height: 1.65;
       max-height: 360px;
       overflow-y: auto;
-      font-size: 0.92rem;
+      font-size: clamp(0.86rem, 1.12vw, 0.98rem);
     }
 
-    .badge-ok { color: var(--ok); font-weight: 700; }
-    .badge-bad { color: var(--bad); font-weight: 700; }
-    .badge-skip { color: var(--muted); font-weight: 700; }
+    .badge-ok { color: var(--ok); font-weight: 800; }
+    .badge-bad { color: var(--bad); font-weight: 800; }
+    .badge-skip { color: var(--muted); font-weight: 800; }
 
-    /* Başlangıç Popup'ı ve Kapatma Çarpısı */
     .start-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -374,25 +515,25 @@
     .start-box {
       position: relative;
       background: #fff;
-      border-radius: 22px;
-      padding: 30px 24px 24px;
-      max-width: 420px;
+      border-radius: 24px;
+      padding: clamp(26px, 4vw, 38px) clamp(20px, 3vw, 32px) 24px;
+      max-width: 470px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
     }
 
     .close-x {
       position: absolute;
       top: 12px;
       right: 12px;
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: #f8fafc;
       color: var(--muted);
-      font-size: 1.15rem;
+      font-size: 1.35rem;
       font-weight: 700;
       line-height: 1;
       cursor: pointer;
@@ -400,33 +541,33 @@
       align-items: center;
       justify-content: center;
     }
-    .close-x:hover {
-      background: #e2e8f0;
-      color: var(--ink);
-    }
+    .close-x:hover { background: #e2e8f0; color: var(--ink); }
 
     .start-box h2 {
-      margin: 0 0 8px;
-      font-size: 1.35rem;
+      margin: 0 0 10px;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
     }
+
     .start-box p {
       margin: 0 0 20px;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: clamp(0.92rem, 1.25vw, 1.05rem);
       line-height: 1.5;
     }
+
     .start-btn {
       background: var(--accent);
       color: #fff;
       border: none;
-      border-radius: 14px;
-      padding: 14px 24px;
-      font-size: 1rem;
+      border-radius: 16px;
+      padding: 15px 24px;
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
       font-weight: 800;
       cursor: pointer;
       width: 100%;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
     }
-    .start-btn:hover { background: #1d4ed8; }
+    .start-btn:hover { background: var(--accent-dark); }
   </style>
 </head>
 <body>
@@ -434,25 +575,30 @@
     <div class="start-box">
       <button class="close-x" id="closeOverlayBtn" type="button" aria-label="Kapat">×</button>
       <h2>Merhaba Sevgili Öğrenci!</h2>
-      <p>45 soruluk BİLSEM ısınma seti hazır. Aşağıdaki butona basınca sorular otomatik olarak sesli okunmaya başlayacak.</p>
+      <p>80 soruluk BİLSEM hazırlık seti hazır. İlk 60 soru temel seviyede, son 20 soru ise biraz daha zorlayıcı <b>İleri Seviye</b> olarak eklendi. Yanlış yapıldığında hatanın nedeni ve doğru mantık hem yazılı hem sesli açıklanır.</p>
       <button class="start-btn" id="startBtn" type="button">🔊 Başla ve Sesli Oku</button>
     </div>
   </div>
 
   <div class="wrap">
     <header>
-      <div>
-        <h1>Öğrenci İçin BİLSEM Hazırlık Seti (45 Soru)</h1>
-        <p class="sub">1. sınıf seviyesinde tüm soru tipleri • Sesli okuma destekli • Süre baskısı yok</p>
+      <div class="brand">
+        <h1>BİLSEM Hazırlık Seti (80 Soru)</h1>
+        <p class="sub">60 Temel + 20 İleri Seviye • Hata açıklamalı • Sesli okuma • Akıllı tahta & mobil uyumlu</p>
       </div>
       <div class="header-controls">
+        <button class="icon-btn" id="fullscreenBtn" type="button" title="Tam Ekran">⛶ Tam Ekran</button>
         <label class="toggle-label">
           <input type="checkbox" id="autoSpeak" checked />
           Sesli oku
         </label>
-        <div class="pill" id="progressPill">Soru 1 / 45</div>
+        <div class="pill" id="progressPill">Soru 1 / 80</div>
       </div>
     </header>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
 
     <div class="filter-bar" id="filterBar"></div>
 
@@ -460,24 +606,63 @@
   </div>
 
   <script>
-    // --- Sesli Okuma (Web Speech API - Türkçe) ---
+    // --- Gelişmiş Sesli Okuma (Konuşma bitmeden sonraki soruya geçmez) ---
     let audioUnlocked = false;
     let pendingSpeak = null;
+    let speakToken = 0;
+    let activeFallbackTimer = null;
 
-    function speakText(text) {
-      if (!('speechSynthesis' in window)) return;
-      if (!audioUnlocked) {
-        pendingSpeak = text;
+    function stopSpeech() {
+      speakToken++;
+      if (activeFallbackTimer) {
+        clearTimeout(activeFallbackTimer);
+        activeFallbackTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text, onDone) {
+      if (!('speechSynthesis' in window)) {
+        if (onDone) onDone();
         return;
       }
-      window.speechSynthesis.cancel();
+      if (!audioUnlocked) {
+        pendingSpeak = text;
+        if (onDone) onDone();
+        return;
+      }
+
+      stopSpeech();
+      const myToken = speakToken;
+
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'tr-TR';
       utter.rate = 0.94;
       utter.pitch = 1.04;
+
       const voices = window.speechSynthesis.getVoices();
       const trVoice = voices.find(v => v.lang.toLowerCase().startsWith('tr'));
       if (trVoice) utter.voice = trVoice;
+
+      let finished = false;
+      const finish = () => {
+        if (finished || myToken !== speakToken) return;
+        finished = true;
+        if (activeFallbackTimer) {
+          clearTimeout(activeFallbackTimer);
+          activeFallbackTimer = null;
+        }
+        if (onDone) onDone();
+      };
+
+      const fallbackMs = Math.max(2400, text.length * 90);
+      activeFallbackTimer = setTimeout(finish, fallbackMs);
+
+      utter.onend = finish;
+      utter.onerror = finish;
+
       window.speechSynthesis.speak(utter);
     }
 
@@ -550,8 +735,8 @@
     const seqRow = (html) => `<div class="seq-row">${html}</div>`;
     const qBox = () => `<div class="q-box">?</div>`;
     const numBox = (t, bg = '#fff') => `<div class="num-box" style="background:${bg}">${t}</div>`;
-    const cell = (content, bg = '#fff') => `<div style="width:72px;height:72px;background:${bg};border:1.5px solid #cbd5e1;border-radius:10px;display:flex;align-items:center;justify-content:center">${content}</div>`;
-    const optText = (t, size = '1.15rem') => `<div style="font-size:${size};font-weight:800;padding:6px;text-align:center">${t}</div>`;
+    const cell = (content, bg = '#fff') => `<div style="width:clamp(58px,14vw,80px);height:clamp(58px,14vw,80px);background:${bg};border:2px solid #cbd5e1;border-radius:12px;display:flex;align-items:center;justify-content:center">${content}</div>`;
+    const optText = (t, size = 'clamp(1rem,1.8vw,1.35rem)') => `<div style="font-size:${size};font-weight:800;padding:6px;text-align:center">${t}</div>`;
 
     const cubeStackSvg = (heights) => {
       let blocks = '';
@@ -565,7 +750,7 @@
       return svgWrap(blocks, Math.max(120, heights.length * 32 + 20), 104);
     };
 
-    // --- 45 SORULUK KAPSAMLI HAVUZ ---
+    // --- 80 SORULUK HAVUZ (1-60 Temel, 61-80 İleri Seviye) ---
     const allQuestions = [
       // 1-6: ÖRÜNTÜ
       {
@@ -574,7 +759,7 @@
         stage: () => seqRow(`${svgWrap(shapeEl('circle','#2563eb'),68,68)}${svgWrap(shapeEl('triangle','#f59e0b'),68,68)}${svgWrap(shapeEl('circle','#2563eb'),68,68)}${svgWrap(shapeEl('triangle','#f59e0b'),68,68)}${qBox()}`),
         options: [svgWrap(shapeEl('circle','#2563eb')), svgWrap(shapeEl('triangle','#f59e0b')), svgWrap(shapeEl('square','#2563eb')), svgWrap(shapeEl('circle','#ef4444'))],
         answer: 0,
-        tip: 'Mavi daire ve sarı üçgen sırayla gidiyor.'
+        tip: 'Mavi daire ve sarı üçgen sırayla gidiyor. Üçgenden sonra tekrar mavi daire gelmelidir.'
       },
       {
         type: 'Örüntü',
@@ -582,7 +767,7 @@
         stage: () => seqRow(`${svgWrap(shapeEl('square','#ef4444'),64,64)}${svgWrap(shapeEl('square','#ef4444'),64,64)}${svgWrap(shapeEl('circle','#10b981'),64,64)}${svgWrap(shapeEl('square','#ef4444'),64,64)}${svgWrap(shapeEl('square','#ef4444'),64,64)}${qBox()}`),
         options: [svgWrap(shapeEl('square','#ef4444')), svgWrap(shapeEl('circle','#10b981')), svgWrap(shapeEl('triangle','#10b981')), svgWrap(shapeEl('circle','#ef4444'))],
         answer: 1,
-        tip: 'Kural: iki kırmızı kare, bir yeşil daire.'
+        tip: 'Kural iki kırmızı kare, bir yeşil daire şeklinde tekrar ediyor. İki kırmızı kareden sonra yeşil daire gelmeli.'
       },
       {
         type: 'Örüntü',
@@ -590,7 +775,7 @@
         stage: () => seqRow(`${svgWrap(shapeEl('star','#f59e0b',34,34,12),68,68)}${svgWrap(shapeEl('star','#f59e0b',34,34,20),68,68)}${svgWrap(shapeEl('star','#f59e0b',34,34,28),68,68)}${svgWrap(shapeEl('star','#f59e0b',34,34,12),68,68)}${qBox()}`),
         options: [svgWrap(shapeEl('star','#f59e0b',40,40,12)), svgWrap(shapeEl('star','#f59e0b',40,40,20)), svgWrap(shapeEl('star','#f59e0b',40,40,30)), svgWrap(shapeEl('circle','#f59e0b',40,40,20))],
         answer: 1,
-        tip: 'Küçük, orta, büyük diye tekrar ediyor. Küçükten sonra orta gelir.'
+        tip: 'Küçük, orta, büyük diye tekrar ediyor. Tekrar küçükten başladığına göre sırada orta boy yıldız var.'
       },
       {
         type: 'Örüntü',
@@ -598,7 +783,7 @@
         stage: () => seqRow(`${arrowSvg(0)}${arrowSvg(90)}${arrowSvg(180)}${qBox()}`),
         options: [arrowSvg(270), arrowSvg(0), arrowSvg(90), arrowSvg(180)],
         answer: 0,
-        tip: 'Ok saat yönünde dönüyor: yukarı, sağ, aşağı ve şimdi sol.'
+        tip: 'Ok her adımda saat yönünde çeyrek tur dönüyor: yukarı, sağ, aşağı ve şimdi sola bakmalı.'
       },
       {
         type: 'Örüntü',
@@ -606,7 +791,7 @@
         stage: () => seqRow(`${svgWrap(shapeEl('triangle','#8b5cf6'),66,66)}${svgWrap(shapeEl('square','#8b5cf6'),66,66)}${svgWrap(shapeEl('triangle','#8b5cf6'),66,66)}${svgWrap(shapeEl('square','#8b5cf6'),66,66)}${qBox()}`),
         options: [svgWrap(shapeEl('square','#8b5cf6')), svgWrap(shapeEl('triangle','#8b5cf6')), svgWrap(shapeEl('circle','#8b5cf6')), svgWrap(shapeEl('diamond','#8b5cf6'))],
         answer: 1,
-        tip: 'Üçgen, kare, üçgen, kare diye gidiyor.'
+        tip: 'Üçgen ve kare sırayla gidiyor. Kareden sonra tekrar üçgen gelmeli.'
       },
       {
         type: 'Örüntü',
@@ -614,96 +799,96 @@
         stage: () => seqRow(`${numBox('A')}${numBox('B')}${numBox('A')}${numBox('B')}${numBox('A')}${qBox()}`),
         options: [optText('A','1.8rem'), optText('B','1.8rem'), optText('C','1.8rem'), optText('D','1.8rem')],
         answer: 1,
-        tip: 'A ve B harfleri sırayla yazılıyor.'
+        tip: 'A ve B harfleri birer birer sırayla yazılıyor. A harfinden sonra B gelir.'
       },
 
       // 7-12: MATRİS
       {
         type: 'Matris',
         text: 'Tablodaki boş kutuya hangi şekil gelmeli?',
-        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,72px);gap:8px">
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,auto);gap:10px">
           ${cell(svgWrap(shapeEl('circle','#0ea5e9',34,34,18),68,68))}
           ${cell(svgWrap(shapeEl('circle','#1d4ed8',34,34,18),68,68))}
           ${cell(svgWrap(shapeEl('square','#0ea5e9',34,34,18),68,68))}
-          ${cell('<span style="font-size:28px;font-weight:800;color:#475569">?</span>','#eff6ff')}
+          ${cell('<span style="font-size:28px;font-weight:900;color:#475569">?</span>','#eff6ff')}
         </div>`,
         options: [svgWrap(shapeEl('circle','#1d4ed8')), svgWrap(shapeEl('square','#1d4ed8')), svgWrap(shapeEl('triangle','#1d4ed8')), svgWrap(shapeEl('square','#0ea5e9'))],
         answer: 1,
-        tip: 'Sağa geçerken şekil aynı kalıyor, renk koyulaşıyor.'
+        tip: 'Sağa geçerken şekil aynı kalıyor, sadece renk koyulaşıyor. Açık mavi kare koyu mavi kareye dönüşür.'
       },
       {
         type: 'Matris',
         text: 'Soru işareti yerine ne gelmeli?',
-        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,72px);gap:8px">
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,auto);gap:10px">
           ${cell(svgWrap(shapeEl('triangle','#ef4444',34,34,12),68,68))}
           ${cell(svgWrap(shapeEl('triangle','#ef4444',34,34,24),68,68))}
           ${cell(svgWrap(shapeEl('heart','#ec4899',34,34,12),68,68))}
-          ${cell('<span style="font-size:28px;font-weight:800;color:#475569">?</span>','#eff6ff')}
+          ${cell('<span style="font-size:28px;font-weight:900;color:#475569">?</span>','#eff6ff')}
         </div>`,
         options: [svgWrap(shapeEl('heart','#ec4899',40,40,12)), svgWrap(shapeEl('heart','#ec4899',40,40,26)), svgWrap(shapeEl('triangle','#ec4899',40,40,26)), svgWrap(shapeEl('circle','#ec4899',40,40,24))],
         answer: 1,
-        tip: 'Üstte küçük üçgen büyüdü; altta da küçük kalp büyümeli.'
+        tip: 'Üst satırda küçük üçgen büyüdü. Alt satırda da aynı kural geçerli: küçük kalp büyümeli.'
       },
       {
         type: 'Matris',
         text: 'Her satırda renkler aynı. Boş kutuya ne gelmeli?',
-        stage: () => `<div style="display:grid;grid-template-columns:repeat(3,72px);gap:6px">
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(3,auto);gap:8px">
           ${cell(svgWrap(shapeEl('circle','#10b981',34,34,16),68,68))}
           ${cell(svgWrap(shapeEl('square','#10b981',34,34,16),68,68))}
           ${cell(svgWrap(shapeEl('triangle','#10b981',34,34,16),68,68))}
           ${cell(svgWrap(shapeEl('circle','#f59e0b',34,34,16),68,68))}
           ${cell(svgWrap(shapeEl('square','#f59e0b',34,34,16),68,68))}
-          ${cell('<span style="font-size:28px;font-weight:800;color:#475569">?</span>','#eff6ff')}
+          ${cell('<span style="font-size:28px;font-weight:900;color:#475569">?</span>','#eff6ff')}
         </div>`,
         options: [svgWrap(shapeEl('circle','#f59e0b')), svgWrap(shapeEl('triangle','#f59e0b')), svgWrap(shapeEl('triangle','#10b981')), svgWrap(shapeEl('square','#f59e0b'))],
         answer: 1,
-        tip: 'Her satırda daire, kare, üçgen var. Alt satır sarı olduğu için sarı üçgen gelir.'
+        tip: 'Her satırda daire, kare ve üçgen var. Alt satır sarı renk olduğu için eksik olan sarı üçgendir.'
       },
       {
         type: 'Matris',
         text: 'İkişerli matriste boş yere hangisi gelmeli?',
-        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,72px);gap:8px">
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,auto);gap:10px">
           ${cell(arrowSvg(0,'#0f172a',62))}
           ${cell(arrowSvg(180,'#0f172a',62))}
           ${cell(arrowSvg(90,'#0f172a',62))}
-          ${cell('<span style="font-size:28px;font-weight:800;color:#475569">?</span>','#eff6ff')}
+          ${cell('<span style="font-size:28px;font-weight:900;color:#475569">?</span>','#eff6ff')}
         </div>`,
         options: [arrowSvg(270), arrowSvg(90), arrowSvg(0), arrowSvg(180)],
         answer: 0,
-        tip: 'Sağdaki kutuda ok tam tersine dönüyor. Sağın tersi soldur.'
+        tip: 'Sağdaki kutuda ok tam tersine dönüyor. Yukarının tersi aşağı olduğuna göre, sağın tersi soldur.'
       },
       {
         type: 'Matris',
         text: 'Nokta sayılarına bakarak boş kutuyu bul.',
-        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,72px);gap:8px">
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,auto);gap:10px">
           ${cell(diceSvg(1))}
           ${cell(diceSvg(2))}
           ${cell(diceSvg(3))}
-          ${cell('<span style="font-size:28px;font-weight:800;color:#475569">?</span>','#eff6ff')}
+          ${cell('<span style="font-size:28px;font-weight:900;color:#475569">?</span>','#eff6ff')}
         </div>`,
         options: [diceSvg(2), diceSvg(4), diceSvg(5), diceSvg(6)],
         answer: 1,
-        tip: 'Sağa geçerken nokta sayısı 1 artıyor: 1→2, 3→4.'
+        tip: 'Sağa geçerken nokta sayısı bir artıyor. 1’den 2’ye geçtiği gibi, 3’ten de 4’e geçmelidir.'
       },
       {
         type: 'Matris',
         text: 'Şekil içi doluluğuna dikkat et. Soru işaretine ne gelir?',
-        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,72px);gap:8px">
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,auto);gap:10px">
           ${cell(svgWrap(shapeEl('circle','none',34,34,18,'#2563eb',4),68,68))}
           ${cell(svgWrap(shapeEl('circle','#2563eb',34,34,18),68,68))}
           ${cell(svgWrap(shapeEl('square','none',34,34,18,'#ef4444',4),68,68))}
-          ${cell('<span style="font-size:28px;font-weight:800;color:#475569">?</span>','#eff6ff')}
+          ${cell('<span style="font-size:28px;font-weight:900;color:#475569">?</span>','#eff6ff')}
         </div>`,
         options: [svgWrap(shapeEl('square','#ef4444')), svgWrap(shapeEl('square','none',40,40,20,'#ef4444',4)), svgWrap(shapeEl('circle','#ef4444')), svgWrap(shapeEl('square','#2563eb'))],
         answer: 0,
-        tip: 'Boş olan şekil sağda içi dolu hale geliyor.'
+        tip: 'Soldaki boş şekil sağda içi dolu hale geliyor. Kırmızı boş kare, kırmızı dolu kare olmalı.'
       },
 
       // 13-18: FARKLI OLANI BUL
       {
         type: 'Farklı Olanı Bul',
         text: 'Aşağıdakilerden hangisi diğerlerinden farklı?',
-        stage: () => optText('3 tanesi aynı kuralda, 1 tanesi bozuyor.','1rem'),
+        stage: () => optText('3 tanesi aynı kuralda, 1 tanesi bozuyor.','clamp(0.95rem,1.4vw,1.2rem)'),
         options: [
           svgWrap(`<circle cx="40" cy="40" r="22" fill="none" stroke="#1e293b" stroke-width="4"/><circle cx="40" cy="40" r="6" fill="#1e293b"/>`),
           svgWrap(`<rect x="18" y="18" width="44" height="44" fill="none" stroke="#1e293b" stroke-width="4"/><circle cx="40" cy="40" r="6" fill="#1e293b"/>`),
@@ -711,47 +896,47 @@
           svgWrap(`<circle cx="40" cy="40" r="22" fill="none" stroke="#1e293b" stroke-width="4"/><rect x="34" y="34" width="12" height="12" fill="#1e293b"/>`)
         ],
         answer: 3,
-        tip: 'İlk üçünün içinde nokta var, dördüncünün içinde kare var.'
+        tip: 'İlk üçünün içinde nokta var, ama dördüncünün içinde kare var. Farklı olan D seçeneğidir.'
       },
       {
         type: 'Farklı Olanı Bul',
         text: 'Hangi şeklin köşesi diğerlerinden farklı?',
-        stage: () => optText('Şekillerin köşelerini say.','1rem'),
+        stage: () => optText('Şekillerin köşelerini say.','clamp(0.95rem,1.4vw,1.2rem)'),
         options: [svgWrap(shapeEl('square','#2563eb')), svgWrap(shapeEl('diamond','#2563eb')), svgWrap(`<rect x="14" y="24" width="52" height="32" fill="#2563eb"/>`), svgWrap(shapeEl('circle','#2563eb'))],
         answer: 3,
-        tip: 'Üçünün 4 köşesi var, dairenin köşesi yok.'
+        tip: 'Kare, eşkenar dörtgen ve dikdörtgenin 4 köşesi vardır. Dairenin ise hiç köşesi yoktur.'
       },
       {
         type: 'Farklı Olanı Bul',
         text: 'Hangi ok farklı yöne bakıyor?',
-        stage: () => optText('Okların uçlarına dikkat et.','1rem'),
+        stage: () => optText('Okların uçlarına dikkat et.','clamp(0.95rem,1.4vw,1.2rem)'),
         options: [arrowSvg(90), arrowSvg(90), arrowSvg(270), arrowSvg(90)],
         answer: 2,
-        tip: 'Üçü sağa, biri sola bakıyor.'
+        tip: 'A, B ve D şıklarındaki oklar sağa bakarken C şıkkındaki ok sola bakıyor.'
       },
       {
         type: 'Farklı Olanı Bul',
         text: 'Kelimelerden hangisi diğerlerinden farklı bir grupta?',
-        stage: () => optText('Anlamına göre düşün.','1rem'),
+        stage: () => optText('Anlamına göre düşün.','clamp(0.95rem,1.4vw,1.2rem)'),
         options: [optText('Elma'), optText('Armut'), optText('Muz'), optText('Masa')],
         answer: 3,
-        tip: 'Elma, armut, muz meyvedir; masa eşyadır.'
+        tip: 'Elma, armut ve muz meyvedir. Masa ise bir eşyadır.'
       },
       {
         type: 'Farklı Olanı Bul',
         text: 'Hangisi diğerlerinden farklıdır?',
-        stage: () => optText('Nerede yaşadıklarını düşün.','1rem'),
+        stage: () => optText('Nerede yaşadıklarını düşün.','clamp(0.95rem,1.4vw,1.2rem)'),
         options: [optText('Kedi'), optText('Köpek'), optText('Balık'), optText('Tavşan')],
         answer: 2,
-        tip: 'Balık suda yaşar, diğerleri karada yaşar.'
+        tip: 'Kedi, köpek ve tavşan karada yaşar. Balık ise suda yaşar.'
       },
       {
         type: 'Farklı Olanı Bul',
         text: 'Hangi sayı diğerlerinden farklı?',
-        stage: () => optText('Çift ve tek sayılara bak.','1rem'),
+        stage: () => optText('Çift ve tek sayılara bak.','clamp(0.95rem,1.4vw,1.2rem)'),
         options: [optText('2','1.7rem'), optText('4','1.7rem'), optText('7','1.7rem'), optText('8','1.7rem')],
         answer: 2,
-        tip: '2, 4 ve 8 çift sayıdır; 7 tek sayıdır.'
+        tip: '2, 4 ve 8 ikiye tam bölünebilen çift sayılardır. 7 ise tek sayıdır.'
       },
 
       // 19-23: SİMETRİ / AYNA
@@ -766,12 +951,12 @@
           svgWrap(`<polygon points="22,78 62,78 42,22" fill="#10b981"/>`)
         ],
         answer: 0,
-        tip: 'Ayna çizgisine bakan sivri uç, diğer tarafta da çizgiye bakar.'
+        tip: 'Ayna çizgisine bakan sivri uç, diğer tarafta da ayna çizgisine doğru bakmalıdır.'
       },
       {
         type: 'Simetri / Ayna',
         text: 'B harfinin aynadaki yansıması hangisidir?',
-        stage: () => seqRow(`<span style="font-size:3rem;font-weight:900">B</span><div style="width:4px;height:64px;background:#64748b;border-radius:2px"></div>${qBox()}`),
+        stage: () => seqRow(`<span style="font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900">B</span><div style="width:4px;height:64px;background:#64748b;border-radius:2px"></div>${qBox()}`),
         options: [
           `<div style="font-size:2.4rem;font-weight:900;transform:scaleX(-1)">B</div>`,
           `<div style="font-size:2.4rem;font-weight:900">B</div>`,
@@ -779,7 +964,7 @@
           `<div style="font-size:2.4rem;font-weight:900;transform:scaleY(-1)">B</div>`
         ],
         answer: 0,
-        tip: 'Aynada sağ ve sol yer değiştirir.'
+        tip: 'Aynada sağ ve sol yer değiştirir; B harfinin yuvarlak kısmı sola dönük görünür.'
       },
       {
         type: 'Simetri / Ayna',
@@ -787,12 +972,12 @@
         stage: () => seqRow(`${arrowSvg(90)}<div style="width:4px;height:64px;background:#64748b"></div>${qBox()}`),
         options: [arrowSvg(270), arrowSvg(90), arrowSvg(0), arrowSvg(180)],
         answer: 0,
-        tip: 'Aynaya doğru giden ok, aynadan da bize doğru (sola) bakar.'
+        tip: 'Aynaya doğru bakan ok, aynanın içinde de ayna çizgisine yani sola doğru bakar.'
       },
       {
         type: 'Simetri / Ayna',
         text: 'Hangi şekil ortadan ikiye katlanınca tam üst üste gelir?',
-        stage: () => optText('Simetrik olan şekli bul.','1rem'),
+        stage: () => optText('Simetrik olan şekli bul.','clamp(0.95rem,1.4vw,1.2rem)'),
         options: [
           svgWrap(shapeEl('heart','#ef4444')),
           svgWrap(`<polygon points="20,60 40,20 70,60" fill="#2563eb"/>`),
@@ -800,12 +985,12 @@
           svgWrap(`<rect x="18" y="25" width="44" height="30" transform="skewX(-18)" fill="#f59e0b"/>`)
         ],
         answer: 0,
-        tip: 'Kalp dikey olarak tam ortadan iki eşit parçaya ayrılır.'
+        tip: 'Kalp dikey olarak tam ortadan ikiye katlandığında sağ ve sol yarısı birbirinin üstüne tam oturur.'
       },
       {
         type: 'Simetri / Ayna',
         text: '3 rakamının aynadaki görüntüsü hangisidir?',
-        stage: () => seqRow(`<span style="font-size:3rem;font-weight:900">3</span><div style="width:4px;height:64px;background:#64748b"></div>${qBox()}`),
+        stage: () => seqRow(`<span style="font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900">3</span><div style="width:4px;height:64px;background:#64748b"></div>${qBox()}`),
         options: [
           `<div style="font-size:2.4rem;font-weight:900">3</div>`,
           `<div style="font-size:2.4rem;font-weight:900;transform:scaleX(-1)">3</div>`,
@@ -813,7 +998,7 @@
           `<div style="font-size:2.4rem;font-weight:900;transform:rotate(180deg)">3</div>`
         ],
         answer: 1,
-        tip: 'Açık taraf sağa döner.'
+        tip: 'Aynada 3 rakamının açık tarafı sağa, yuvarlak tarafı sola bakar.'
       },
 
       // 24-28: PARÇA-BÜTÜN
@@ -834,7 +1019,7 @@
           svgWrap(`<rect x="14" y="14" width="52" height="52" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><circle cx="24" cy="24" r="7" fill="#d97706"/>`)
         ],
         answer: 0,
-        tip: 'Diğer üç köşede ortada birer nokta var.'
+        tip: 'Diğer üç köşenin rengi sarı ve tam ortalarında birer turuncu nokta var. Eksik parça da aynı olmalı.'
       },
       {
         type: 'Parça - Bütün',
@@ -847,7 +1032,7 @@
           svgWrap(shapeEl('square','#2563eb'))
         ],
         answer: 0,
-        tip: 'Eksik dilim sağ üst çeyrek.'
+        tip: 'Eksik olan kısım dairenin sağ üst çeyrek dilimidir.'
       },
       {
         type: 'Parça - Bütün',
@@ -855,7 +1040,7 @@
         stage: () => seqRow(`${svgWrap(`<polygon points="15,65 15,15 65,65" fill="#10b981"/>`,70,70)}<span style="font-size:1.8rem;font-weight:800">+</span>${svgWrap(`<polygon points="65,15 15,15 65,65" fill="#10b981"/>`,70,70)}<span style="font-size:1.5rem;font-weight:800">= ?</span>`),
         options: [svgWrap(shapeEl('circle','#10b981')), svgWrap(shapeEl('square','#10b981')), svgWrap(shapeEl('star','#10b981')), svgWrap(shapeEl('triangle','#10b981'))],
         answer: 1,
-        tip: 'İki dik üçgen çapraz birleşince bir kare olur.'
+        tip: 'İki dik üçgen çapraz kenarlarından birleştiğinde bir kare oluşturur.'
       },
       {
         type: 'Parça - Bütün',
@@ -863,7 +1048,7 @@
         stage: () => svgWrap(shapeEl('star','#f59e0b',45,45,30),90,90),
         options: [svgWrap(shapeEl('star','#0f172a')), svgWrap(shapeEl('circle','#0f172a')), svgWrap(shapeEl('triangle','#0f172a')), svgWrap(shapeEl('diamond','#0f172a'))],
         answer: 0,
-        tip: 'Gölge, şeklin siyah halidir.'
+        tip: 'Gölge, şeklin rengi değişmiş siyah halidir; biçimi aynı kalır.'
       },
       {
         type: 'Parça - Bütün',
@@ -871,41 +1056,41 @@
         stage: () => svgWrap(`<rect x="18" y="18" width="64" height="64" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><line x1="50" y1="12" x2="50" y2="88" stroke="#ef4444" stroke-width="3" stroke-dasharray="5 5"/>`,100,100),
         options: [optText('2 Daire'), optText('2 Dikdörtgen'), optText('2 Üçgen'), optText('2 Yıldız')],
         answer: 1,
-        tip: 'Düz dikey kesim iki eş dikdörtgen verir.'
+        tip: 'Kareyi dikey olarak tam ortadan kesince iki eşit dikdörtgen elde edilir.'
       },
 
       // 29-33: ANALOJİ / İLİŞKİ
       {
         type: 'Analoji / İlişki',
         text: 'Kuş için "yuva" neyse, arı için nedir?',
-        stage: () => optText('Kuş → Yuva  |  Arı → ?','1.1rem'),
+        stage: () => optText('Kuş → Yuva  |  Arı → ?','clamp(1rem,1.8vw,1.4rem)'),
         options: [optText('Kovan'), optText('Deniz'), optText('Ağaç'), optText('Mağara')],
         answer: 0,
-        tip: 'Kuş yuvada, arı kovanda yaşar.'
+        tip: 'Kuş yuvada yaşar, arı ise kovanda yaşar.'
       },
       {
         type: 'Analoji / İlişki',
         text: 'Gece için "ay" neyse, gündüz için nedir?',
-        stage: () => optText('Gece → Ay  |  Gündüz → ?','1.1rem'),
+        stage: () => optText('Gece → Ay  |  Gündüz → ?','clamp(1rem,1.8vw,1.4rem)'),
         options: [optText('Yıldız'), optText('Güneş'), optText('Bulut'), optText('Kar')],
         answer: 1,
-        tip: 'Gündüz gökyüzünde güneş parlar.'
+        tip: 'Gece gökyüzünde ay, gündüz ise güneş bulunur.'
       },
       {
         type: 'Analoji / İlişki',
         text: 'Göz için "görmek" neyse, kulak için nedir?',
-        stage: () => optText('Göz → Görmek  |  Kulak → ?','1.1rem'),
+        stage: () => optText('Göz → Görmek  |  Kulak → ?','clamp(1rem,1.8vw,1.4rem)'),
         options: [optText('Koşmak'), optText('Duymak'), optText('Koklamak'), optText('Tatmak')],
         answer: 1,
-        tip: 'Kulakla duyarız.'
+        tip: 'Göz görme organıdır, kulak ise duyma organıdır.'
       },
       {
         type: 'Analoji / İlişki',
         text: 'Doktor için "hastane" neyse, öğretmen için nedir?',
-        stage: () => optText('Doktor → Hastane  |  Öğretmen → ?','1.05rem'),
+        stage: () => optText('Doktor → Hastane  |  Öğretmen → ?','clamp(0.95rem,1.7vw,1.35rem)'),
         options: [optText('Park'), optText('Okul'), optText('Market'), optText('Liman')],
         answer: 1,
-        tip: 'Öğretmen okulda çalışır.'
+        tip: 'Doktor hastanede çalışır, öğretmen ise okulda çalışır.'
       },
       {
         type: 'Analoji / İlişki',
@@ -913,7 +1098,7 @@
         stage: () => seqRow(`${svgWrap(shapeEl('circle','#2563eb',30,30,24),60,60)}<b>→</b>${svgWrap(shapeEl('circle','#2563eb',25,25,11),50,50)}<span>|</span>${svgWrap(shapeEl('square','#ef4444',30,30,22),60,60)}<b>→ ?</b>`),
         options: [svgWrap(shapeEl('square','#ef4444',40,40,10)), svgWrap(shapeEl('square','#ef4444',40,40,26)), svgWrap(shapeEl('circle','#ef4444',40,40,10)), svgWrap(shapeEl('triangle','#ef4444',40,40,12))],
         answer: 0,
-        tip: 'Aynı şekil küçülmüş.'
+        tip: 'Burada şekil ve renk aynı kalıp sadece boyut küçülüyor. Bu yüzden büyük kırmızı kare, küçük kırmızı kare olur.'
       },
 
       // 34-38: SAYISAL MANTIK
@@ -923,7 +1108,7 @@
         stage: () => seqRow(`${numBox(2)}${numBox(4)}${numBox(6)}${qBox()}`),
         options: [optText('7','1.6rem'), optText('8','1.6rem'), optText('9','1.6rem'), optText('10','1.6rem')],
         answer: 1,
-        tip: 'Her adımda 2 artıyor: 2, 4, 6, 8.'
+        tip: 'Sayılar her adımda 2 artıyor. 6’ya 2 eklersek 8 olur.'
       },
       {
         type: 'Sayısal Mantık',
@@ -931,7 +1116,7 @@
         stage: () => seqRow(`${numBox(3)}${numBox(6)}${numBox(9)}${qBox()}`),
         options: [optText('10','1.6rem'), optText('11','1.6rem'), optText('12','1.6rem'), optText('15','1.6rem')],
         answer: 2,
-        tip: '9 + 3 = 12.'
+        tip: 'Her adımda 3 ekleniyor. 9 + 3 = 12 olur.'
       },
       {
         type: 'Sayısal Mantık',
@@ -939,7 +1124,7 @@
         stage: () => seqRow(`${numBox(10)}${numBox(8)}${numBox(6)}${qBox()}`),
         options: [optText('5','1.6rem'), optText('4','1.6rem'), optText('3','1.6rem'), optText('2','1.6rem')],
         answer: 1,
-        tip: 'Her adımda 2 azalıyor: 6 - 2 = 4.'
+        tip: 'Sayılar her adımda 2 azalıyor. 6’dan 2 çıkarırsak 4 kalır.'
       },
       {
         type: 'Sayısal Mantık',
@@ -947,7 +1132,7 @@
         stage: () => seqRow(`${numBox(3)}${numBox(5)}${numBox(8,'#fee2e2')}${numBox(9)}`),
         options: [optText('3','1.6rem'), optText('5','1.6rem'), optText('8','1.6rem'), optText('9','1.6rem')],
         answer: 2,
-        tip: '3, 5, 7, 9 olmalıydı; 8 kuralı bozuyor.'
+        tip: 'İkişer artan sıra 3, 5, 7, 9 olmalıydı. 7 yerine 8 yazıldığı için kuralı 8 bozuyor.'
       },
       {
         type: 'Sayısal Mantık',
@@ -955,7 +1140,7 @@
         stage: () => seqRow(`${diceSvg(4)}<span style="font-size:1.8rem;font-weight:800">+</span>${diceSvg(3)}<span style="font-size:1.5rem;font-weight:800">= ?</span>`),
         options: [optText('6','1.6rem'), optText('7','1.6rem'), optText('8','1.6rem'), optText('9','1.6rem')],
         answer: 1,
-        tip: '4 + 3 = 7.'
+        tip: 'Birinci zarda 4, ikinci zarda 3 nokta var. 4 + 3 = 7 eder.'
       },
 
       // 39-42: UZAMSAL / KÜP
@@ -965,7 +1150,7 @@
         stage: () => cubeStackSvg([1, 2, 1]),
         options: [optText('3','1.6rem'), optText('4','1.6rem'), optText('5','1.6rem'), optText('6','1.6rem')],
         answer: 1,
-        tip: '1 + 2 + 1 = 4 kutu.'
+        tip: 'Sütunları ayrı ayrı sayıp toplayalım: 1 + 2 + 1 = 4 kutu.'
       },
       {
         type: 'Uzamsal / Küp',
@@ -973,7 +1158,7 @@
         stage: () => cubeStackSvg([2, 2, 1]),
         options: [optText('4','1.6rem'), optText('5','1.6rem'), optText('6','1.6rem'), optText('7','1.6rem')],
         answer: 1,
-        tip: '2 + 2 + 1 = 5 kutu.'
+        tip: 'İlk sütunda 2, ortada 2, sağda 1 kutu var. Toplam 2 + 2 + 1 = 5 kutu.'
       },
       {
         type: 'Uzamsal / Küp',
@@ -981,7 +1166,7 @@
         stage: () => clockSvg(3, 0),
         options: [optText('2:00'), optText('3:00'), optText('6:00'), optText('12:00')],
         answer: 1,
-        tip: 'Kısa kol 3’te, uzun kol 12’de.'
+        tip: 'Kısa kol (akrep) 3’te, uzun kol (yelkovan) 12’de olduğu için saat tam 3:00.'
       },
       {
         type: 'Uzamsal / Küp',
@@ -989,7 +1174,7 @@
         stage: () => arrowSvg(0),
         options: [arrowSvg(90), arrowSvg(180), arrowSvg(270), arrowSvg(0)],
         answer: 0,
-        tip: 'Yukarıdan saat yönünde bir çeyrek dönünce sağa bakar.'
+        tip: 'Yukarıdan saat yönünde bir çeyrek tur dönünce ok sağa bakar.'
       },
 
       // 43-45: ŞİFRE / KODLAMA
@@ -999,7 +1184,7 @@
         stage: () => seqRow(`${svgWrap(shapeEl('circle','#2563eb'),56,56)}<b>+</b>${svgWrap(shapeEl('triangle','#f59e0b'),56,56)}<b>= ?</b>`),
         options: [optText('4','1.6rem'), optText('5','1.6rem'), optText('6','1.6rem'), optText('7','1.6rem')],
         answer: 1,
-        tip: '2 + 3 = 5.'
+        tip: 'Şekillerin yerine sayılarını koyarsak 2 + 3 = 5 olur.'
       },
       {
         type: 'Şifre / Kodlama',
@@ -1014,20 +1199,364 @@
         `),
         options: [optText('2','1.6rem'), optText('3','1.6rem'), optText('4','1.6rem'), optText('5','1.6rem')],
         answer: 1,
-        tip: 'Sadece hem kırmızı hem kare olanları say: 3 tane.'
+        tip: 'Sadece hem kırmızı hem de kare olanları saymalısın. Mavi kare ve kırmızı daire/üçgen sayılmaz; toplam 3 tane.'
       },
       {
         type: 'Şifre / Kodlama',
         text: 'Bir elma 1 lira, bir kalem 2 liraysa iki elma kaç lira eder?',
-        stage: () => optText('Elma = 1 TL  |  Kalem = 2 TL  |  2 Elma = ?','1.05rem'),
+        stage: () => optText('Elma = 1 TL  |  Kalem = 2 TL  |  2 Elma = ?','clamp(0.95rem,1.6vw,1.3rem)'),
         options: [optText('1 TL'), optText('2 TL'), optText('3 TL'), optText('4 TL')],
         answer: 1,
-        tip: '1 + 1 = 2 TL.'
+        tip: 'Bir elma 1 lira olduğu için iki elma 1 + 1 = 2 TL eder. Kalem fiyatı burada dikkat dağıtıcıdır.'
+      },
+
+      // --- 46-60: EK TEMEL SORULAR (Toplam 60 Temel) ---
+      {
+        type: 'Örüntü',
+        text: 'Sayı ve şekil birlikte değişiyor. Sıradaki hangisi?',
+        stage: () => seqRow(`${numBox('1 ▲')}${numBox('2 ▲')}${numBox('3 ▲')}${qBox()}`),
+        options: [optText('4 ▲','1.45rem'), optText('4 ●','1.45rem'), optText('5 ▲','1.45rem'), optText('3 ■','1.45rem')],
+        answer: 0,
+        tip: 'Sayı her adımda 1 artıyor, şekil hep üçgen kalıyor. Bu yüzden 4 ▲ gelir.'
+      },
+      {
+        type: 'Örüntü',
+        text: 'Bu sırada bir sonraki şekil ne olmalı?',
+        stage: () => seqRow(`${svgWrap(shapeEl('heart','#ec4899'),62,62)}${svgWrap(shapeEl('star','#f59e0b'),62,62)}${svgWrap(shapeEl('star','#f59e0b'),62,62)}${svgWrap(shapeEl('heart','#ec4899'),62,62)}${svgWrap(shapeEl('star','#f59e0b'),62,62)}${qBox()}`),
+        options: [svgWrap(shapeEl('heart','#ec4899')), svgWrap(shapeEl('star','#f59e0b')), svgWrap(shapeEl('circle','#f59e0b')), svgWrap(shapeEl('square','#ec4899'))],
+        answer: 1,
+        tip: 'Kural bir kalp, iki yıldız. Kalpten sonra henüz bir yıldız var, ikincisi yani yıldız gelmeli.'
+      },
+      {
+        type: 'Örüntü',
+        text: 'Haftanın günleri sırasına göre soru işaretine ne gelir?',
+        stage: () => seqRow(`${numBox('Pzt')}${numBox('Sal')}${numBox('Çar')}${qBox()}`),
+        options: [optText('Per'), optText('Cum'), optText('Cmt'), optText('Paz')],
+        answer: 0,
+        tip: 'Pazartesi, Salı, Çarşamba sırasından sonra Perşembe (Per) gelir.'
+      },
+      {
+        type: 'Matris',
+        text: 'Renkler alt alta aynı. Boş kutuya hangisi gelmeli?',
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,auto);gap:10px">
+          ${cell(svgWrap(shapeEl('circle','#ef4444',34,34,18),68,68))}
+          ${cell(svgWrap(shapeEl('circle','#2563eb',34,34,18),68,68))}
+          ${cell(svgWrap(shapeEl('triangle','#ef4444',34,34,18),68,68))}
+          ${cell('<span style="font-size:28px;font-weight:900;color:#475569">?</span>','#eff6ff')}
+        </div>`,
+        options: [svgWrap(shapeEl('triangle','#ef4444')), svgWrap(shapeEl('triangle','#2563eb')), svgWrap(shapeEl('square','#2563eb')), svgWrap(shapeEl('circle','#2563eb'))],
+        answer: 1,
+        tip: 'Sol sütun kırmızı, sağ sütun mavi. Alt satır üçgen olduğu için mavi üçgen gelmeli.'
+      },
+      {
+        type: 'Matris',
+        text: 'Saatler kaçar saat ilerliyor? Boş kutuyu bul.',
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(2,auto);gap:10px">
+          ${cell(clockSvg(1,0))}
+          ${cell(clockSvg(2,0))}
+          ${cell(clockSvg(4,0))}
+          ${cell('<span style="font-size:28px;font-weight:900;color:#475569">?</span>','#eff6ff')}
+        </div>`,
+        options: [clockSvg(5,0), clockSvg(6,0), clockSvg(3,0), clockSvg(8,0)],
+        answer: 0,
+        tip: 'Sağa geçerken saat 1 saat ileri gidiyor. 4’ten sonra 5:00 gelir.'
+      },
+      {
+        type: 'Farklı Olanı Bul',
+        text: 'Hangisi diğerlerinden farklı bir mevsimde kullanılır?',
+        stage: () => optText('Kıyafetleri düşün.','clamp(0.95rem,1.4vw,1.2rem)'),
+        options: [optText('Atkı'), optText('Eldiven'), optText('Bere'), optText('Şort')],
+        answer: 3,
+        tip: 'Atkı, eldiven ve bere kışın giyilir. Şort ise yazın giyilir.'
+      },
+      {
+        type: 'Farklı Olanı Bul',
+        text: 'Aşağıdaki ulaşım araçlarından hangisi diğerlerinden farklı?',
+        stage: () => optText('Nerede hareket ettiklerini düşün.','clamp(0.95rem,1.4vw,1.2rem)'),
+        options: [optText('Uçak'), optText('Araba'), optText('Otobüs'), optText('Kamyon')],
+        answer: 0,
+        tip: 'Araba, otobüs ve kamyon karada gider. Uçak ise havada uçar.'
+      },
+      {
+        type: 'Simetri / Ayna',
+        text: 'Yatay aynada yukarı bakan ok nasıl görünür?',
+        stage: () => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${arrowSvg(0,'#0f172a',56)}<div style="width:90px;height:4px;background:#64748b"></div>${qBox()}</div>`,
+        options: [arrowSvg(180), arrowSvg(0), arrowSvg(90), arrowSvg(270)],
+        answer: 0,
+        tip: 'Yatay aynada yukarı ve aşağı yer değiştirir. Yukarı bakan ok aşağı bakar.'
+      },
+      {
+        type: 'Parça - Bütün',
+        text: 'Üçgenin yarısı sağda verilirse hangisi tam bir üçgen yapar?',
+        stage: () => svgWrap(`<polygon points="60,15 60,85 20,85" fill="#8b5cf6"/><polygon points="60,15 100,85 60,85" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="4 4"/>`,120,100),
+        options: [
+          svgWrap(`<polygon points="20,15 60,85 20,85" fill="#8b5cf6"/>`),
+          svgWrap(`<polygon points="60,15 60,85 20,85" fill="#8b5cf6"/>`),
+          svgWrap(`<rect x="20" y="25" width="40" height="40" fill="#8b5cf6"/>`),
+          svgWrap(`<circle cx="40" cy="45" r="20" fill="#8b5cf6"/>`)
+        ],
+        answer: 0,
+        tip: 'Eksik parça sağ tarafa bakan dik üçgendir; dik kenarı solda olmalıdır.'
+      },
+      {
+        type: 'Analoji / İlişki',
+        text: 'Kış için "soğuk" neyse, yaz için nedir?',
+        stage: () => optText('Kış → Soğuk  |  Yaz → ?','clamp(1rem,1.8vw,1.4rem)'),
+        options: [optText('Kar'), optText('Sıcak'), optText('Bulut'), optText('Rüzgar')],
+        answer: 1,
+        tip: 'Kış mevsiminin özelliği soğuk olmasıdır, yaz mevsiminin özelliği ise sıcak olmasıdır.'
+      },
+      {
+        type: 'Analoji / İlişki',
+        text: 'Balık için "yüzmek" neyse, kuş için nedir?',
+        stage: () => optText('Balık → Yüzmek  |  Kuş → ?','clamp(1rem,1.8vw,1.4rem)'),
+        options: [optText('Uçmak'), optText('Koşmak'), optText('Zıplamak'), optText('Sürünmek')],
+        answer: 0,
+        tip: 'Balık suda yüzer, kuş havada uçar.'
+      },
+      {
+        type: 'Sayısal Mantık',
+        text: 'Beşer artan dizide soru işareti kaç olmalı?',
+        stage: () => seqRow(`${numBox(5)}${numBox(10)}${numBox(15)}${qBox()}`),
+        options: [optText('18','1.6rem'), optText('20','1.6rem'), optText('25','1.6rem'), optText('16','1.6rem')],
+        answer: 1,
+        tip: 'Sayılar her adımda 5 artıyor. 15 + 5 = 20 olur.'
+      },
+      {
+        type: 'Sayısal Mantık',
+        text: 'Ece’nin 3 kalemi var, Ali’nin 4 kalemi var. Toplam kaç kalem var?',
+        stage: () => optText('Ece = 3  |  Ali = 4  |  Toplam = ?','clamp(1rem,1.7vw,1.35rem)'),
+        options: [optText('6','1.6rem'), optText('7','1.6rem'), optText('8','1.6rem'), optText('9','1.6rem')],
+        answer: 1,
+        tip: 'İkisinin kalemlerini toplarsak 3 + 4 = 7 kalem eder.'
+      },
+      {
+        type: 'Uzamsal / Küp',
+        text: 'Burada toplam kaç tane mavi kutu var?',
+        stage: () => cubeStackSvg([3, 1, 2]),
+        options: [optText('5','1.6rem'), optText('6','1.6rem'), optText('7','1.6rem'), optText('8','1.6rem')],
+        answer: 1,
+        tip: 'Sütunları sırayla toplayalım: 3 + 1 + 2 = 6 kutu.'
+      },
+      {
+        type: 'Şifre / Kodlama',
+        text: '★ = 5 ve ● = 1 ise ★ + ● + ● kaç eder?',
+        stage: () => seqRow(`${svgWrap(shapeEl('star','#f59e0b'),50,50)}<b>+</b>${svgWrap(shapeEl('circle','#2563eb'),46,46)}<b>+</b>${svgWrap(shapeEl('circle','#2563eb'),46,46)}<b>= ?</b>`),
+        options: [optText('6','1.6rem'), optText('7','1.6rem'), optText('8','1.6rem'), optText('9','1.6rem')],
+        answer: 1,
+        tip: 'Yıldız yerine 5, her daire yerine 1 koyarsak 5 + 1 + 1 = 7 olur.'
+      },
+
+      // --- 61-80: İLERİ SEVİYE (20 Zorlayıcı Soru) ---
+      {
+        type: 'Örüntü',
+        level: 'hard',
+        text: 'Sayılar gitgide daha fazla artıyor. Soru işareti kaç olmalı?',
+        stage: () => seqRow(`${numBox(1)}${numBox(2)}${numBox(4)}${numBox(7)}${qBox()}`),
+        options: [optText('9','1.6rem'), optText('10','1.6rem'), optText('11','1.6rem'), optText('12','1.6rem')],
+        answer: 2,
+        tip: 'Artış miktarı her adımda 1 büyüyor: +1, +2, +3. Bu yüzden 7’ye 4 eklemeliyiz: 7 + 4 = 11.'
+      },
+      {
+        type: 'Örüntü',
+        level: 'hard',
+        text: 'Harfler birer atlayarak gidiyor. Sırada hangi harf var?',
+        stage: () => seqRow(`${numBox('A')}${numBox('C')}${numBox('E')}${qBox()}`),
+        options: [optText('F','1.7rem'), optText('G','1.7rem'), optText('H','1.7rem'), optText('D','1.7rem')],
+        answer: 1,
+        tip: 'Alfabede arada bir harf atlanıyor: B atlandı C, D atlandı E, F atlanınca sırada G vardır.'
+      },
+      {
+        type: 'Örüntü',
+        level: 'hard',
+        text: 'Ok hem dönüyor hem renk değiştiriyor. Soru işareti hangisi?',
+        stage: () => seqRow(`${arrowSvg(0,'#2563eb')}${arrowSvg(90,'#ef4444')}${arrowSvg(180,'#2563eb')}${qBox()}`),
+        options: [arrowSvg(270,'#ef4444'), arrowSvg(270,'#2563eb'), arrowSvg(0,'#ef4444'), arrowSvg(90,'#2563eb')],
+        answer: 0,
+        tip: 'İki kural aynı anda çalışıyor: yön saat yönünde çeyrek dönüyor (sol), renk ise mavi-kırmızı sırayla gidiyor (kırmızı).'
+      },
+      {
+        type: 'Matris',
+        level: 'hard',
+        text: '3x3 mantık tablosunda hem şekil hem sayı değişiyor. Boş kutuya ne gelir?',
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(3,auto);gap:6px">
+          ${cell('<b>1 ●</b>')} ${cell('<b>2 ●</b>')} ${cell('<b>3 ●</b>')}
+          ${cell('<b>2 ▲</b>')} ${cell('<b>3 ▲</b>')} ${cell('<b>4 ▲</b>')}
+          ${cell('<b>3 ■</b>')} ${cell('<b>4 ■</b>')} ${cell('<span style="font-weight:900;color:#2563eb">?</span>','#eff6ff')}
+        </div>`,
+        options: [optText('5 ■','1.35rem'), optText('4 ■','1.35rem'), optText('5 ▲','1.35rem'), optText('6 ■','1.35rem')],
+        answer: 0,
+        tip: 'Sağa giderken sayı 1 artıyor, satır boyunca şekil aynı kalıyor. Alt satır kare olduğu için 4’ten sonra 5 ■ gelir.'
+      },
+      {
+        type: 'Matris',
+        level: 'hard',
+        text: 'İlk iki sayıyı toplayınca sağdaki kutu çıkıyor. Boş kutu kaçtır?',
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(3,auto);gap:6px">
+          ${cell('<b>2</b>')} ${cell('<b>3</b>')} ${cell('<b>5</b>','#eff6ff')}
+          ${cell('<b>4</b>')} ${cell('<b>1</b>')} ${cell('<b>5</b>','#eff6ff')}
+          ${cell('<b>3</b>')} ${cell('<b>6</b>')} ${cell('<b>?</b>','#fef3c7')}
+        </div>`,
+        options: [optText('8','1.6rem'), optText('9','1.6rem'), optText('10','1.6rem'), optText('7','1.6rem')],
+        answer: 1,
+        tip: 'Her satırda ilk iki sayının toplamı üçüncü kutuyu veriyor: 2+3=5, 4+1=5. O halde 3+6=9 olur.'
+      },
+      {
+        type: 'Matris',
+        level: 'hard',
+        text: 'İkinci satırda şekiller birer adım sağa kaymış. Boş yere ne gelir?',
+        stage: () => `<div style="display:grid;grid-template-columns:repeat(3,auto);gap:6px">
+          ${cell(svgWrap(shapeEl('circle','#2563eb',34,34,15),68,68))}
+          ${cell(svgWrap(shapeEl('square','#ef4444',34,34,15),68,68))}
+          ${cell(svgWrap(shapeEl('triangle','#10b981',34,34,15),68,68))}
+          ${cell(svgWrap(shapeEl('triangle','#10b981',34,34,15),68,68))}
+          ${cell(svgWrap(shapeEl('circle','#2563eb',34,34,15),68,68))}
+          ${cell('<span style="font-size:26px;font-weight:900">?</span>','#eff6ff')}
+        </div>`,
+        options: [svgWrap(shapeEl('square','#ef4444')), svgWrap(shapeEl('circle','#2563eb')), svgWrap(shapeEl('triangle','#10b981')), svgWrap(shapeEl('square','#2563eb'))],
+        answer: 0,
+        tip: 'Her satırda daire, kare ve üçgen mutlaka birer kez bulunuyor. İkinci satırda eksik olan kırmızı karedir.'
+      },
+      {
+        type: 'Sayısal Mantık',
+        level: 'hard',
+        text: 'Bir sıranın başında 2 kişi, sonunda 3 kişi var. Ortadaki Ali ile toplam kaç kişi var?',
+        stage: () => optText('Önde 2 kişi  •  Ali  •  Arkada 3 kişi','clamp(0.95rem,1.5vw,1.25rem)'),
+        options: [optText('5','1.6rem'), optText('6','1.6rem'), optText('7','1.6rem'), optText('4','1.6rem')],
+        answer: 1,
+        tip: 'En çok yapılan hata Ali’yi saymamaktır! 2 öndeki kişi + 1 Ali + 3 arkadaki kişi = 6 kişi eder.'
+      },
+      {
+        type: 'Sayısal Mantık',
+        level: 'hard',
+        text: 'İkişer artıp bir azalan bu dizide soru işareti kaç olmalı?',
+        stage: () => seqRow(`${numBox(4)}${numBox(6)}${numBox(5)}${numBox(7)}${numBox(6)}${qBox()}`),
+        options: [optText('7','1.6rem'), optText('8','1.6rem'), optText('9','1.6rem'), optText('5','1.6rem')],
+        answer: 1,
+        tip: 'Kural +2, -1 şeklinde gidiyor: 4→6 (+2), 6→5 (-1), 5→7 (+2), 7→6 (-1). Şimdi +2 yani 6+2=8.'
+      },
+      {
+        type: 'Sayısal Mantık',
+        level: 'hard',
+        text: 'Yarıya bölünen bu sayılarda soru işareti kaçtır?',
+        stage: () => seqRow(`${numBox(16)}${numBox(8)}${numBox(4)}${qBox()}`),
+        options: [optText('3','1.6rem'), optText('2','1.6rem'), optText('1','1.6rem'), optText('0','1.6rem')],
+        answer: 1,
+        tip: 'Her adımda sayı yarıya iniyor: 16’nın yarısı 8, 8’in yarısı 4, 4’ün yarısı ise 2’dir.'
+      },
+      {
+        type: 'Sayısal Mantık',
+        level: 'hard',
+        text: 'Aynı iki şeklin toplamı 8 ise, bir şekil + 3 kaç eder?',
+        stage: () => optText('● + ● = 8   →   ● + 3 = ?','clamp(1.05rem,1.8vw,1.45rem)'),
+        options: [optText('6','1.6rem'), optText('7','1.6rem'), optText('8','1.6rem'), optText('9','1.6rem')],
+        answer: 1,
+        tip: 'İki aynı sayının toplamı 8 ise biri 4’tür (4+4=8). 4’e 3 eklersek sonuç 7 olur.'
+      },
+      {
+        type: 'Uzamsal / Küp',
+        level: 'hard',
+        text: 'Önden görünen bu kulede alttaki gizli kutuyu da sayarsak kaç kutu var?',
+        stage: () => cubeStackSvg([2, 3, 2, 1]),
+        options: [optText('7','1.6rem'), optText('8','1.6rem'), optText('9','1.6rem'), optText('10','1.6rem')],
+        answer: 1,
+        tip: 'Her sütundaki kutu sayılarını toplayalım: 2 + 3 + 2 + 1 = 8 kutu vardır.'
+      },
+      {
+        type: 'Uzamsal / Küp',
+        level: 'hard',
+        text: 'Saat 2:00 iken 2 saat ileri giderse saat kaç olur?',
+        stage: () => clockSvg(2, 0),
+        options: [clockSvg(3,0), clockSvg(4,0), clockSvg(5,0), clockSvg(6,0)],
+        answer: 1,
+        tip: 'Kısa kol 2’den başlayıp 2 saat ilerler: 2 + 2 = 4 yani saat 4:00 olur.'
+      },
+      {
+        type: 'Uzamsal / Küp',
+        level: 'hard',
+        text: 'Yukarı bakan ok iki kez sağa (180°) dönerse nereye bakar?',
+        stage: () => arrowSvg(0),
+        options: [arrowSvg(90), arrowSvg(180), arrowSvg(270), arrowSvg(0)],
+        answer: 1,
+        tip: 'İlk dönüşte sağa, ikinci dönüşte ise tam tersi olan aşağıya bakar.'
+      },
+      {
+        type: 'Simetri / Ayna',
+        level: 'hard',
+        text: '"EK" yazısının dikey aynadaki görüntüsü hangisidir?',
+        stage: () => seqRow(`<span style="font-size:clamp(2rem,4.5vw,3rem);font-weight:900">EK</span><div style="width:4px;height:60px;background:#64748b"></div>${qBox()}`),
+        options: [
+          `<div style="font-size:2rem;font-weight:900;transform:scaleX(-1)">EK</div>`,
+          `<div style="font-size:2rem;font-weight:900">EK</div>`,
+          `<div style="font-size:2rem;font-weight:900;transform:scaleY(-1)">EK</div>`,
+          `<div style="font-size:2rem;font-weight:900">KE</div>`
+        ],
+        answer: 0,
+        tip: 'Aynada sadece harfler değil, sıraları da ters döner. K aynaya daha yakın olduğu için önce ters K, sonra ters E görünür.'
+      },
+      {
+        type: 'Farklı Olanı Bul',
+        level: 'hard',
+        text: 'Dört şekilden hangisinin simetri çizgisi diğerlerinden farklıdır?',
+        stage: () => optText('İçteki noktanın konumuna bak.','clamp(0.95rem,1.4vw,1.2rem)'),
+        options: [
+          svgWrap(`<rect x="18" y="18" width="44" height="44" fill="none" stroke="#1e293b" stroke-width="4"/><circle cx="30" cy="30" r="5" fill="#ef4444"/>`),
+          svgWrap(`<rect x="18" y="18" width="44" height="44" fill="none" stroke="#1e293b" stroke-width="4"/><circle cx="50" cy="30" r="5" fill="#ef4444"/>`),
+          svgWrap(`<rect x="18" y="18" width="44" height="44" fill="none" stroke="#1e293b" stroke-width="4"/><circle cx="50" cy="50" r="5" fill="#ef4444"/>`),
+          svgWrap(`<rect x="18" y="18" width="44" height="44" fill="none" stroke="#1e293b" stroke-width="4"/><circle cx="40" cy="40" r="5" fill="#ef4444"/>`)
+        ],
+        answer: 3,
+        tip: 'İlk üç seçenekte nokta köşelerde duruyor. Dördüncü seçenekte ise nokta tam ortadadır.'
+      },
+      {
+        type: 'Farklı Olanı Bul',
+        level: 'hard',
+        text: 'Sayı çiftlerinden hangisi diğerleriyle aynı kuralda değil?',
+        stage: () => optText('İki sayı arasındaki farkı bul.','clamp(0.95rem,1.4vw,1.2rem)'),
+        options: [optText('2 - 4','1.45rem'), optText('5 - 7','1.45rem'), optText('1 - 3','1.45rem'), optText('4 - 8','1.45rem')],
+        answer: 3,
+        tip: 'İlk üç çiftte sayılar arasındaki fark 2’dir (4-2=2, 7-5=2, 3-1=2). 4-8 arasında ise fark 4’tür.'
+      },
+      {
+        type: 'Analoji / İlişki',
+        level: 'hard',
+        text: 'Sayfa için "kitap" neyse, yaprak için nedir?',
+        stage: () => optText('Sayfa → Kitap  |  Yaprak → ?','clamp(1rem,1.8vw,1.4rem)'),
+        options: [optText('Ağaç'), optText('Taş'), optText('Bulut'), optText('Deniz')],
+        answer: 0,
+        tip: 'Parça-bütün ilişkisi var: sayfalar kitabı, yapraklar ise ağacı oluşturur.'
+      },
+      {
+        type: 'Analoji / İlişki',
+        level: 'hard',
+        text: 'Büyük üçgenden küçük üçgen çıkarsa içi boş kare kalıyor; büyük daireden küçük daire çıkarsa?',
+        stage: () => optText('▲ → △  |  ● → ?','clamp(1.2rem,2.2vw,1.8rem)'),
+        options: [optText('○','2rem'), optText('●','2rem'), optText('■','2rem'), optText('□','2rem')],
+        answer: 0,
+        tip: 'Dolu şekil aynı şeklin içi boş haline dönüşüyor. Dolu daireden içi boş daire (○) elde edilir.'
+      },
+      {
+        type: 'Şifre / Kodlama',
+        level: 'hard',
+        text: '▲ = 3, ■ = 4, ● = 2 ise (■ + ▲) - ● kaç eder?',
+        stage: () => optText('( ■ + ▲ ) - ● = ?','clamp(1.1rem,1.9vw,1.5rem)'),
+        options: [optText('4','1.6rem'), optText('5','1.6rem'), optText('6','1.6rem'), optText('7','1.6rem')],
+        answer: 1,
+        tip: 'Önce parantez içi yapılır: 4 + 3 = 7. Sonra 2 çıkarılır: 7 - 2 = 5.'
+      },
+      {
+        type: 'Şifre / Kodlama',
+        text: 'Kedi = 1234 ise "EK" kelimesinin şifresi nedir?',
+        level: 'hard',
+        stage: () => optText('K=1  E=2  D=3  İ=4   →   EK = ?','clamp(1rem,1.7vw,1.35rem)'),
+        options: [optText('12','1.6rem'), optText('21','1.6rem'), optText('23','1.6rem'), optText('32','1.6rem')],
+        answer: 1,
+        tip: 'Önce E harfinin sayısını (2), sonra K harfinin sayısını (1) yazmalısın. Sıra değiştiği için cevap 21’dir.'
       }
     ];
 
-    const categories = ['Tümü (45)', ...new Set(allQuestions.map(q => q.type))];
-    let activeCat = 'Tümü (45)';
+    const categories = ['Tümü (80)', 'İleri Seviye (20)', ...new Set(allQuestions.map(q => q.type))];
+    let activeCat = 'Tümü (80)';
     let filtered = [...allQuestions];
     let idx = 0;
     let answered = false;
@@ -1037,11 +1566,13 @@
     const tags = ['A', 'B', 'C', 'D'];
     const quizCard = document.getElementById('quizCard');
     const progressPill = document.getElementById('progressPill');
+    const progressFill = document.getElementById('progressFill');
     const filterBar = document.getElementById('filterBar');
     const autoSpeakEl = document.getElementById('autoSpeak');
     const startOverlay = document.getElementById('startOverlay');
     const startBtn = document.getElementById('startBtn');
     const closeOverlayBtn = document.getElementById('closeOverlayBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
 
     function clearTimer() {
       if (autoAdvanceTimer) {
@@ -1049,6 +1580,18 @@
         autoAdvanceTimer = null;
       }
     }
+
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      fullscreenBtn.textContent = document.fullscreenElement ? '✕ Çıkış' : '⛶ Tam Ekran';
+    });
 
     startBtn.addEventListener('click', () => {
       audioUnlocked = true;
@@ -1064,18 +1607,46 @@
       startOverlay.classList.add('hidden');
     });
 
+    autoSpeakEl.addEventListener('change', () => {
+      if (!autoSpeakEl.checked) stopSpeech();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!startOverlay.classList.contains('hidden')) return;
+      if (idx >= filtered.length) return;
+      if (e.key === 'ArrowRight') {
+        clearTimer();
+        stopSpeech();
+        idx++;
+        render();
+      } else if (e.key === 'ArrowLeft' && idx > 0) {
+        clearTimer();
+        stopSpeech();
+        idx--;
+        render();
+      } else if (['1','2','3','4'].includes(e.key) && !answered) {
+        pick(Number(e.key) - 1);
+      }
+    });
+
     function renderFilters() {
-      filterBar.innerHTML = categories.map(cat =>
-        `<button class="filter-btn ${cat === activeCat ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
-      ).join('');
+      filterBar.innerHTML = categories.map(cat => {
+        const isHard = cat === 'İleri Seviye (20)';
+        return `<button class="filter-btn ${isHard ? 'hard-tab' : ''} ${cat === activeCat ? 'active' : ''}" data-cat="${cat}">${cat}</button>`;
+      }).join('');
 
       filterBar.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           clearTimer();
+          stopSpeech();
           activeCat = btn.dataset.cat;
-          filtered = activeCat === 'Tümü (45)'
-            ? [...allQuestions]
-            : allQuestions.filter(q => q.type === activeCat);
+          if (activeCat === 'Tümü (80)') {
+            filtered = [...allQuestions];
+          } else if (activeCat === 'İleri Seviye (20)') {
+            filtered = allQuestions.filter(q => q.level === 'hard');
+          } else {
+            filtered = allQuestions.filter(q => q.type === activeCat);
+          }
           idx = 0;
           log = [];
           renderFilters();
@@ -1086,18 +1657,26 @@
 
     function render() {
       clearTimer();
+      stopSpeech();
+
       if (idx >= filtered.length) {
+        progressFill.style.width = '100%';
         renderSummary();
         return;
       }
 
       answered = false;
       const q = filtered[idx];
+      const isHard = q.level === 'hard';
       progressPill.textContent = `Soru ${idx + 1} / ${filtered.length}`;
+      progressFill.style.width = `${Math.round((idx / filtered.length) * 100)}%`;
 
       quizCard.innerHTML = `
         <div class="q-header">
-          <div class="q-type">${q.type}</div>
+          <div class="q-badges">
+            <div class="q-type">${q.type}</div>
+            <div class="q-level ${isHard ? 'hard' : 'core'}">${isHard ? '★ İleri Seviye' : 'Temel Seviye'}</div>
+          </div>
           <button class="tts-btn" id="speakBtn" type="button">🔊 Sesli Oku</button>
         </div>
         <p class="q-text">${q.text}</p>
@@ -1169,25 +1748,44 @@
 
       const fb = document.getElementById('feedback');
       fb.className = `feedback show ${ok ? 'ok' : 'bad'}`;
-      const msg = ok
-        ? `Harika! Doğru cevap. ${q.tip} Sonraki soruya geçiliyor...`
-        : `Bu sefer olmadı. İpucu: ${q.tip}`;
-      fb.textContent = msg;
-      if (autoSpeakEl.checked) {
-        speakText(ok ? `Harika! ${q.tip}` : `Bu sefer olmadı. İpucu: ${q.tip}`);
+
+      if (ok) {
+        fb.innerHTML = `<div class="fb-title">Harika! Doğru cevap: ${tags[q.answer]}</div><div class="fb-logic">Mantığı: ${q.tip}</div>`;
+      } else {
+        fb.innerHTML = `<div class="fb-title">Bu sefer olmadı. Sen ${tags[choice]} şıkkını seçtin, doğru cevap ${tags[q.answer]} olmalıydı.</div><div class="fb-logic">Neden böyle? ${q.tip}</div>`;
       }
+
       document.getElementById('nextBtn').disabled = false;
 
       if (ok) {
-        autoAdvanceTimer = setTimeout(() => {
-          idx++;
-          render();
-        }, 1600);
+        const goNext = () => {
+          clearTimer();
+          autoAdvanceTimer = setTimeout(() => {
+            idx++;
+            render();
+          }, 450);
+        };
+
+        if (autoSpeakEl.checked) {
+          speakText(`Harika! Doğru cevap. ${q.tip}`, goNext);
+        } else {
+          autoAdvanceTimer = setTimeout(() => {
+            idx++;
+            render();
+          }, 1400);
+        }
+      } else if (autoSpeakEl.checked) {
+        const wrongSpeech = `Bu sefer olmadı. Sen ${tags[choice]} şıkkını seçtin, doğru cevap ${tags[q.answer]} olmalıydı. Mantığı şöyle: ${q.tip}`;
+        speakText(wrongSpeech);
       }
     }
 
     function renderSummary() {
+      stopSpeech();
       const correctCount = log.filter(x => x && x.ok).length;
+      const skippedCount = log.filter(x => x && x.skipped).length;
+      const wrongCount = filtered.length - correctCount - skippedCount;
+
       progressPill.textContent = 'Tamamlandı';
       const summaryMsg = `Tebrikler! ${filtered.length} sorudan ${correctCount} tanesini doğru buldun.`;
       if (autoSpeakEl.checked) {
@@ -1195,9 +1793,25 @@
       }
 
       quizCard.innerHTML = `
-        <div class="q-type">Özet</div>
+        <div class="q-header">
+          <div class="q-type">Özet</div>
+        </div>
         <p class="q-text">${summaryMsg}</p>
-        <p class="sub">Zorlandığın bir kategori varsa yukarıdaki butonlardan sadece o türü seçip tekrar bakabilirsin.</p>
+        <div class="summary-stats">
+          <div class="stat-card">
+            <div class="stat-num" style="color:var(--ok)">${correctCount}</div>
+            <div class="stat-lbl">Doğru</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="color:var(--bad)">${wrongCount}</div>
+            <div class="stat-lbl">Tekrar Bak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="color:var(--muted)">${skippedCount}</div>
+            <div class="stat-lbl">Geçildi</div>
+          </div>
+        </div>
+        <p class="sub">Zorlandığın bir kategori varsa yukarıdaki butonlardan sadece o türü veya "İleri Seviye (20)" sekmesini seçip tekrar çözebilirsin.</p>
         <ul class="summary-list">
           ${filtered.map((item, i) => {
             const res = log[i];
@@ -1206,7 +1820,7 @@
               : res?.skipped
                 ? '<span class="badge-skip">Geçildi</span>'
                 : '<span class="badge-bad">Tekrar bakılabilir</span>';
-            return `<li><strong>${i + 1}. ${item.type}:</strong> ${status} — ${item.tip}</li>`;
+            return `<li><strong>${i + 1}. ${item.type}${item.level === 'hard' ? ' ★' : ''}:</strong> ${status} — ${item.tip}</li>`;
           }).join('')}
         </ul>
         <div class="actions">
